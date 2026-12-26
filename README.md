@@ -43,36 +43,11 @@ git submodule update --init --recursive
   - `fire_advice`：`1` 请求开火，`0` 保持停火。
   - `yaw_vel_radps` / `pitch_vel_radps`：可选角速度前馈（rad/s）。
 
-## 坐标与角度约定
+> 务必使用 `TryReadSynchronizedFrame` 同时消费图像和全部 4 路位姿，避免只读图像导致仿真器握手阻塞。
 
-仿真器共享内存与评测真值统一采用右手坐标系：
-- **原点**：当前相机位置。
-- **坐标轴**：**`x` 轴向前、`y` 轴向左、`z` 轴向上**。
-- **云台角度**：`yaw_deg` 向左转（俯视逆时针）为正；`pitch_deg` 水平为 `0`，**抬头为负、低头为正**。
+## 联调与评测
 
-## 联调与运行 `S1–S6` 评测
+编译产物位于 `build/autoaim_demo`。
 
-先在 `bevy_robomaster_simulator` 仓库编译 Release 版本（`cargo build --release`），然后即可直接联调或批量评测。
-
-### 交互式单局演示
-
-```bash
-cd ../bevy_robomaster_simulator
-./eval/run_demo.sh ../autoaim-demo/build/autoaim_demo
-```
-
-### 批量场景评测
-
-```bash
-cd ../bevy_robomaster_simulator
-python3 eval/run_exam.py \
-  --scenarios s1_public s2_public s3_public s4_public s5_public s6_public \
-  --student-cmd ../autoaim-demo/build/autoaim_demo \
-  --display :0
-```
-
-评测默认只依据仿真器物理结果计算命中率、核心区命中、散布半径、综合得分（`命中数 × √命中率`）、数值安全性、防作弊状态和仿真端测得的响应延迟，不要求程序必须输出内部日志。
-
-如果你想额外统计识别率、角点误差或预测误差，可以在环境变量 `XR_EVAL_LOG` 指向的文件中按行写入 JSON 日志：
-- 识别结果：`{"t":"d","sim_us":...,"armors":[{"c":"blue","n":2,"pts":[[u,v],...]}]}`（颜色兼容 `"red"/"blue"` 或 `0/1`，数字兼容整数或字符串，角点顺序 `[左上, 左下, 右下, 右上]`，原生 `1440×1080` 像素）
-- 预测结果：`{"t":"k","sim_us":...,"trk":true,"pred":{"0":[x,y,z],"100":[...],"200":[...],"300":[...]}}`（默认按相机原点 + `x` 前、`y` 左、`z` 上坐标系解读，也支持单个点或多块装甲板列表）
+- 坐标与角度约定、硬件与物理参数、`S1–S6` 考题、评分规则、可选 `XR_EVAL_LOG` 日志格式及提交要求见 [Task.md](https://github.com/BandieraRosa/Task/blob/main/Task.md)。
+- 仿真器环境准备、编译、交互式单局预览与自动评测脚本用法见 [bevy_robomaster_simulator/eval/README.md](https://github.com/BandieraRosa/bevy_robomaster_simulator/blob/exam/eval/README.md)。
