@@ -39,7 +39,7 @@ git submodule update --init --recursive
 - `PublishGimbalCmd(cmd)`：发送云台控制与开火指令：
   - `yaw_deg`：目标绝对偏航角（度）。
   - `pitch_deg`：目标俯仰角（度）。
-  - `distance_m`：仅作“目标是否有效”的标志位（`-1.0` 表示无目标、停止跟踪；填其他有限值如 `1.0` 表示目标有效、驱动云台，仿真器不拿该数值计算弹道）。
+  - `tracking`：`1` 表示锁定有效目标并驱动云台，`0` 表示无目标、停止跟踪。
   - `fire_advice`：`1` 请求开火，`0` 保持停火。
   - `yaw_vel_radps` / `pitch_vel_radps`：可选角速度前馈（rad/s）。
 

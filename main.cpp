@@ -278,7 +278,7 @@ int main()
     // 约定：
     //   yaw_deg   : 绝对世界偏航角（度），向左转（俯视逆时针）为正
     //   pitch_deg : 俯仰角（度），0 为水平，抬头为负、低头为正
-    //   distance_m: > 0 表示目标有效；-1.0 表示无目标、停止跟踪
+    //   tracking  : 1 表示目标有效、驱动云台；0 表示无目标、停止跟踪
     //   fire_advice: 1 请求开火，0 保持停火
     //   yaw_vel_radps / pitch_vel_radps: 可选角速度前馈（rad/s），正负号同上
     const bool want_fire = (elapsed_s >= 0.5) &&
@@ -294,7 +294,7 @@ int main()
     cmd.timestamp_ns = TalosIpc::SystemNowNs();
     cmd.yaw_deg = 0.0f;
     cmd.pitch_deg = -total_elev_rad * kRadToDeg;  // 抬头为负、低头为正
-    cmd.distance_m = kTargetDistM;
+    cmd.tracking = 1U;
     cmd.fire_advice = want_fire ? 1U : 0U;
     cmd.yaw_vel_radps = 0.0f;
     cmd.pitch_vel_radps = 0.0f;
